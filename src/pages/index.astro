@@ -1,0 +1,455 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Navbar } from '../components/Navbar';
+import { HeroRoller } from '../components/HeroRoller';
+import { PricingSection } from '../components/PricingSection';
+import { FloatingWhatsApp } from '../components/FloatingWhatsApp';
+import { TestimonialsMarquee } from '../components/TestimonialsMarquee';
+import { FaqSection } from '../components/FaqSection';
+import { FadeIn, AnimatedCounter } from '../components/MotionPrimitives';
+import { Icon } from '../components/Icon';
+import {
+  siteConfig,
+  features,
+  steps,
+  services,
+  stats,
+  waUrl,
+} from '../data/content';
+import {
+  Sparkles,
+  MessageCircle,
+  Mail,
+  ArrowRight,
+  Star,
+  Clock,
+  MapPin,
+  ExternalLink,
+} from 'lucide-react';
+---
+
+<BaseLayout>
+  <Navbar client:load />
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section id="beranda" class="bg-light-surface pt-gutter-xl pb-section">
+      <div class="max-w-6xl mx-auto px-gutter-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <FadeIn client:load delay={0}>
+              <span
+                role="status"
+                class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-brand-cream text-on-brand-cream border border-light-outline-variant font-label text-label-md"
+              >
+                <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Laundry Express Delivery Terbaik di Solo (UMS &amp; Gonilan)</span>
+              </span>
+            </FadeIn>
+
+            <FadeIn client:load delay={0.08} className="w-full">
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface leading-[1.15]">
+                <span class="block">Express Laundry Delivery,</span>
+                <HeroRoller client:load />
+              </h1>
+            </FadeIn>
+
+            <FadeIn client:load delay={0.16}>
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                Kami jemput, cuci, dan antar kembali cucian kamu dengan bersih, rapi, dan wangi
+                tanpa ribet. Dicuci <strong class="text-light-on-surface">1 mesin untuk 1 pelanggan</strong> —
+                tidak dicampur dengan pelanggan lain. #LaundryExpress
+              </p>
+            </FadeIn>
+
+            <FadeIn client:load delay={0.24}>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <a
+                  href={waUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+                >
+                  <MessageCircle className="w-5 h-5" aria-hidden="true" />
+                  <span>Pesan via WhatsApp</span>
+                </a>
+
+                <a
+                  href="#harga"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+                >
+                  <span>Lihat Semua Layanan</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
+            </FadeIn>
+
+            <FadeIn client:load delay={0.32}>
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <div class="flex items-center -space-x-2">
+                  <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md border-2 border-light-surface">R</span>
+                  <span class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center font-label text-label-md border-2 border-light-surface">N</span>
+                  <span class="w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center font-label text-label-md border-2 border-light-surface">B</span>
+                  <span class="w-9 h-9 rounded-full bg-brand-cream text-on-brand-cream flex items-center justify-center font-mono text-label-sm border-2 border-light-surface tabular-nums">5.0</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs text-light-primary" aria-label="Rating 5 dari 5 bintang">
+                    {[1, 2, 3, 4, 5].map(() => (
+                      <Star className="w-4 h-4 fill-current" aria-hidden="true" />
+                    ))}
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">
+                    Dipercaya oleh <strong class="text-light-on-surface tabular-nums">1.400+</strong> Pelanggan Puas di Solo
+                  </p>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+
+          <div class="lg:col-span-6">
+            <FadeIn client:load delay={0.14} y={24}>
+              <div class="relative rounded-xl overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                <img
+                  src={siteConfig.heroImage}
+                  alt="Interior outlet Soji Laundry yang bersih dengan mesin cuci modern dan handuk terlipat rapi"
+                  width="1200"
+                  height="896"
+                  loading="eager"
+                  fetchpriority="high"
+                  class="w-full h-64 sm:h-80 lg:h-96 object-cover transition-transform duration-700 hover:scale-[1.03]"
+                />
+                <div class="p-gutter-md bg-light-surface-container-lowest border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <Clock className="w-5 h-5 text-light-primary shrink-0" aria-hidden="true" />
+                    <span class="font-label text-label-md text-light-on-surface">
+                      Buka {siteConfig.hours}
+                    </span>
+                  </div>
+                  <span class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                    Gratis Jemput 5 Km
+                  </span>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+
+        <!-- 4-Column Feature Strip -->
+        <FadeIn client:load delay={0.34}>
+          <div class="mt-gutter-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg p-gutter-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-md">
+            {features.map((feat) => (
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <Icon name={feat.icon} className="w-5 h-5" />
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-headline text-title-md text-light-on-surface">{feat.title}</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">{feat.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="harga" class="py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-lg">
+        <FadeIn client:visible className="flex flex-col items-center text-center gap-gutter-sm mb-gutter-sm">
+          <span class="font-label text-label-md text-light-primary">HARGA TRANSPARAN</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            Harga Transparan, Pilih Sesuai Kebutuhanmu
+          </h2>
+          <div class="w-12 h-1 rounded-full bg-light-primary mt-gutter-xs"></div>
+        </FadeIn>
+
+        <PricingSection client:visible />
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="cara-kerja" class="py-section bg-light-surface">
+      <div class="max-w-6xl mx-auto px-gutter-lg">
+        <FadeIn client:visible className="flex flex-col items-center text-center gap-gutter-sm mb-gutter-xl">
+          <span class="font-label text-label-md text-light-primary">CARA KERJA</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            Laundry dalam 3 Langkah Mudah
+          </h2>
+          <div class="w-12 h-1 rounded-full bg-light-primary mt-gutter-xs"></div>
+        </FadeIn>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-lg items-stretch">
+          {steps.map((step, i) => (
+            <FadeIn client:visible delay={i * 0.08} className="flex flex-col items-center text-center gap-gutter-md">
+              <div class="w-16 h-16 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <Icon name={step.icon} className="w-7 h-7" />
+              </div>
+              <span
+                role="status"
+                class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-mono text-label-sm tabular-nums"
+              >
+                {step.number}
+              </span>
+              <h3 class="font-headline text-title-lg text-light-on-surface">{step.title}</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">{step.description}</p>
+            </FadeIn>
+          ))}
+
+          <FadeIn client:visible delay={0.28}>
+            <div class="h-full flex flex-col items-center justify-center text-center gap-gutter-md p-gutter-xl rounded-xl bg-light-surface-container-low border border-light-outline-variant transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+              <div class="w-12 h-12 rounded-full bg-brand-cream text-on-brand-cream flex items-center justify-center">
+                <Sparkles className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Dari pakaian sehari-hari hingga bahan spesial, kami merawat setiap helai seperti milik sendiri.
+              </p>
+            </div>
+          </FadeIn>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Services Section -->
+    <section id="layanan" class="py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-lg">
+        <FadeIn client:visible className="flex flex-col items-center text-center gap-gutter-sm mb-gutter-xl">
+          <span class="font-label text-label-md text-light-primary">LAYANAN KAMI</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            Perawatan Terbaik untuk Setiap Kebutuhan
+          </h2>
+          <div class="w-12 h-1 rounded-full bg-light-primary mt-gutter-xs"></div>
+        </FadeIn>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+          {services.map((service, i) => (
+            <FadeIn client:visible delay={i * 0.06} className="h-full">
+              <article class="h-full flex flex-col items-center text-center gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">
+                <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                  <Icon name={service.icon} className="w-5 h-5" />
+                </div>
+                <h3 class="font-headline text-title-md text-light-on-surface">{service.title}</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-balance">
+                  {service.description}
+                </p>
+              </article>
+            </FadeIn>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Us Stats Banner -->
+    <section class="py-section bg-light-surface">
+      <div class="max-w-6xl mx-auto px-gutter-lg">
+        <FadeIn client:visible>
+          <div class="rounded-xl bg-light-primary-container text-light-on-primary p-gutter-xl shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-primary-container">
+                MENGAPA SOJI LAUNDRY
+              </span>
+              <h2 class="font-headline text-headline-md text-light-on-primary text-balance">
+                Lebih dari Sekadar Bersih, Kami Beri Ketenangan.
+              </h2>
+            </div>
+
+            <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-gutter-lg">
+              {stats.map((stat) => (
+                <div class="flex flex-col items-center text-center gap-gutter-xs">
+                  <Icon
+                    name={stat.icon}
+                    className="w-6 h-6 text-light-on-primary-container"
+                  />
+                  <AnimatedCounter
+                    client:visible
+                    target={stat.target}
+                    suffix={stat.suffix}
+                    useDot={stat.useDot}
+                    className="font-headline text-headline-md text-light-on-primary tabular-nums"
+                  />
+                  <span class="font-body text-body-sm text-light-on-primary-container">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimoni" class="py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <FadeIn client:visible className="lg:col-span-3 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-light-primary">TESTIMONI</span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface">Google Reviews</h2>
+            <div class="flex items-center gap-gutter-xs text-light-primary" aria-label="Rating 5.0 dari 5">
+              {[1, 2, 3, 4, 5].map(() => (
+                <Star className="w-5 h-5 fill-current" aria-hidden="true" />
+              ))}
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              <strong class="text-light-on-surface tabular-nums">5.0 dari 5</strong> berdasarkan{' '}
+              <span class="tabular-nums">63+</span> ulasan pelanggan di Solo
+            </p>
+          </FadeIn>
+
+          <div class="lg:col-span-9 min-w-0">
+            <TestimonialsMarquee client:visible />
+            <p class="mt-2 font-body text-body-sm text-light-on-surface-variant/80">
+              Geser ke kiri atau kanan untuk membaca ulasan lainnya<span class="hidden md:inline"> (arahkan kursor untuk jeda)</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-section bg-light-surface">
+      <div class="max-w-6xl mx-auto px-gutter-lg">
+        <FadeIn client:visible className="flex flex-col items-center text-center gap-gutter-sm mb-gutter-xl">
+          <span class="font-label text-label-md text-light-primary">FAQ</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            Pertanyaan yang Sering Diajukan
+          </h2>
+          <div class="w-12 h-1 rounded-full bg-light-primary mt-gutter-xs"></div>
+        </FadeIn>
+
+        <FaqSection client:visible />
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant pt-gutter-xl pb-24">
+    <div class="max-w-6xl mx-auto px-gutter-lg grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img
+            src={siteConfig.logo}
+            alt={`Logo ${siteConfig.name}`}
+            width="40"
+            height="40"
+            loading="lazy"
+            class="w-10 h-10 rounded-md object-cover border border-light-outline-variant"
+          />
+          <span class="font-headline text-title-lg text-light-on-surface">
+            {siteConfig.fullName}
+          </span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Laundry kilat antar jemput di Solo — Bersih, Rapi, Wangi, dan siap dalam 2 jam.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 class="font-headline text-title-md text-light-on-surface">Lokasi &amp; Area Layanan</h3>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          {siteConfig.address}
+        </p>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Area: {siteConfig.areas}
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 class="font-headline text-title-md text-light-on-surface">Kontak &amp; Jam Buka</h3>
+        <p class="font-body text-body-sm text-light-on-surface-variant">{siteConfig.hours}</p>
+        <a
+          href={waUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-gutter-xs font-mono text-mono-md text-light-primary tabular-nums hover:underline w-fit"
+        >
+          <MessageCircle className="w-4 h-4 shrink-0 text-light-primary" aria-hidden="true" />
+          <span>{siteConfig.whatsappDisplay}</span>
+        </a>
+        <a
+          href={`mailto:${siteConfig.email}`}
+          class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors w-fit"
+        >
+          <Mail className="w-4 h-4 shrink-0 text-light-primary" aria-hidden="true" />
+          <span>{siteConfig.email}</span>
+        </a>
+        <a
+          href={siteConfig.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Instagram Soji Laundry ${siteConfig.instagramHandle}`}
+          class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors w-fit"
+        >
+          <svg
+            class="w-4 h-4 shrink-0 text-light-primary"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span>{siteConfig.instagramHandle}</span>
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 class="font-headline text-title-md text-light-on-surface">Peta Lokasi</h3>
+        <a
+          href={siteConfig.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Buka lokasi ${siteConfig.name} di Google Maps`}
+          class="group relative block rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low shadow-sm hover:border-light-primary hover:-translate-y-1 hover:shadow-md transition-all duration-300"
+        >
+          <div class="relative h-40 w-full overflow-hidden bg-[#EDF4EC]">
+            <svg
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              viewBox="0 0 320 160"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <rect width="320" height="160" fill="#EDF4EC"></rect>
+              <path d="M0 36H320M0 84H320M0 128H320" stroke="#FFFFFF" stroke-width="6"></path>
+              <path d="M52 0V160M148 0V160M246 0V160" stroke="#FFFFFF" stroke-width="6"></path>
+              <path d="M0 112L320 44" stroke="#DCEAD9" stroke-width="4"></path>
+              <rect x="72" y="48" width="56" height="24" rx="4" fill="#DCEAD9"></rect>
+              <rect x="170" y="96" width="58" height="22" rx="4" fill="#DCEAD9"></rect>
+              <rect x="176" y="14" width="48" height="14" rx="4" fill="#FBF3B5"></rect>
+            </svg>
+
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+              <div class="relative flex items-center justify-center">
+                <span class="map-pulse-ring absolute w-10 h-10 rounded-full bg-light-primary/35"></span>
+                <span class="relative w-9 h-9 rounded-full bg-light-primary text-light-on-primary shadow-md flex items-center justify-center border-2 border-light-surface-container-lowest">
+                  <MapPin className="w-4 h-4" aria-hidden="true" />
+                </span>
+              </div>
+              <span class="mt-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant font-label text-label-sm text-light-on-surface shadow-sm whitespace-nowrap">
+                Soji Laundry Solo
+              </span>
+            </div>
+          </div>
+
+          <div class="px-gutter-md py-gutter-sm bg-light-surface-container-lowest border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-light-primary group-hover:underline">
+              Buka di Google Maps
+            </span>
+            <ExternalLink
+              className="w-4 h-4 text-light-primary transition-transform duration-300 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </div>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <FloatingWhatsApp client:idle />
+</BaseLayout>

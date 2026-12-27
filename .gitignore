@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Design export artifacts (unused by Astro build)
+/code.html
+/screen.png
+/images/
+/*.zip
