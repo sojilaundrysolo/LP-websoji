@@ -5,14 +5,25 @@ import { siteConfig, faqs, pricingCategories } from '../data/content';
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  jsonLd?: Record<string, unknown>;
+  includeHomeSchema?: boolean;
 }
 
 const {
   title = siteConfig.title,
   description = siteConfig.description,
+  ogImage = siteConfig.heroImage,
+  ogType = 'website',
+  publishedTime,
+  jsonLd,
+  includeHomeSchema = true,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
+const absoluteOgImage = new URL(ogImage, siteConfig.siteUrl).toString();
 const absoluteHeroImage = new URL(siteConfig.heroImage, siteConfig.siteUrl).toString();
 const absoluteLogo = new URL(siteConfig.logo, siteConfig.siteUrl).toString();
 
@@ -130,22 +141,30 @@ const jsonLdGraph = {
     <link rel="icon" type="image/png" href="/favicon.png" />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={siteConfig.fullName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={absoluteHeroImage} />
+    <meta property="og:image" content={absoluteOgImage} />
     <meta property="og:locale" content="id_ID" />
+    {ogType === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={absoluteHeroImage} />
+    <meta name="twitter:image" content={absoluteOgImage} />
 
     <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />
+    {includeHomeSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />
+    )}
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

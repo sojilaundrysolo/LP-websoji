@@ -1,0 +1,207 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Navbar } from '../../components/Navbar';
+import { FloatingWhatsApp } from '../../components/FloatingWhatsApp';
+import Footer from '../../components/Footer.astro';
+import { FadeIn } from '../../components/MotionPrimitives';
+import { siteConfig, waUrl } from '../../data/content';
+import { Sparkles, Calendar, ArrowRight, MessageCircle, Clock } from 'lucide-react';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const pageTitle = `Blog & Tips Perawatan Pakaian | ${siteConfig.name}`;
+const pageDescription =
+  'Kumpulan tips laundry, perawatan pakaian, sepatu, dan panduan praktis dari Soji Laundry Express Solo (UMS & Gonilan).';
+
+const dateFormatter = new Intl.DateTimeFormat('id-ID', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+function estimateReadTime(body?: string): number {
+  const words = (body ?? '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 180));
+}
+
+const blogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `Blog ${siteConfig.name}`,
+  description: pageDescription,
+  url: new URL('/blog', siteConfig.siteUrl).toString(),
+  inLanguage: 'id-ID',
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.fullName,
+    logo: {
+      '@type': 'ImageObject',
+      url: new URL(siteConfig.logo, siteConfig.siteUrl).toString(),
+    },
+  },
+  blogPost: posts.map((post) => ({
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: post.data.pubDate.toISOString(),
+    url: new URL(`/blog/${post.id}/`, siteConfig.siteUrl).toString(),
+  })),
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  jsonLd={blogJsonLd}
+  includeHomeSchema={false}
+>
+  <Navbar client:load currentPath="/blog" />
+
+  <main class="flex-1">
+    <!-- Hero Header -->
+    <section class="bg-light-surface pt-gutter-xl pb-section border-b border-light-outline-variant/60">
+      <div class="max-w-6xl mx-auto px-gutter-lg">
+        <FadeIn client:load className="flex flex-col items-center text-center gap-gutter-md max-w-3xl mx-auto">
+          <span
+            role="status"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-brand-cream text-on-brand-cream border border-light-outline-variant font-label text-label-md"
+          >
+            <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Blog &amp; Edukasi Laundry Solo</span>
+          </span>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface leading-[1.15] text-balance">
+            Tips Perawatan Pakaian &amp; <span class="text-light-primary font-claude-italic">Laundry Kilat</span>
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Panduan praktis menjaga pakaian, sepatu, dan bedcover tetap bersih, wangi, serta tahan lama —
+            langsung dari tim {siteConfig.name} di UMS &amp; Gonilan, Solo.
+          </p>
+
+          <div class="w-12 h-1 rounded-full bg-light-primary mt-gutter-xs"></div>
+        </FadeIn>
+      </div>
+    </section>
+
+    <!-- Articles Grid -->
+    <section class="py-section bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-lg">
+        {posts.length === 0 ? (
+          <div class="max-w-xl mx-auto text-center p-gutter-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <h2 class="font-headline text-title-lg text-light-on-surface">
+              Belum ada artikel yang diterbitkan
+            </h2>
+            <p class="mt-2 font-body text-body-sm text-light-on-surface-variant">
+              Artikel terbaru dari {siteConfig.name} akan segera hadir di sini.
+            </p>
+          </div>
+        ) : (
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            {posts.map((post, idx) => (
+              <FadeIn client:visible delay={idx * 0.06} className="h-full">
+                <article class="group h-full flex flex-col overflow-hidden rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:border-light-primary/45">
+                  <a href={`/blog/${post.id}/`} class="block aspect-[16/10] w-full overflow-hidden bg-light-surface-container">
+                    {post.data.heroImage ? (
+                      <img
+                        src={post.data.heroImage}
+                        alt={post.data.title}
+                        width="800"
+                        height="500"
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div class="w-full h-full flex items-center justify-center bg-light-secondary-container/50 text-light-primary">
+                        <Sparkles className="w-10 h-10" aria-hidden="true" />
+                      </div>
+                    )}
+                  </a>
+
+                  <div class="flex-1 flex flex-col justify-between gap-gutter-md p-gutter-lg">
+                    <div class="flex flex-col gap-gutter-sm">
+                      {post.data.tags.length > 0 && (
+                        <div class="flex flex-wrap gap-gutter-xs">
+                          {post.data.tags.slice(0, 3).map((tag) => (
+                            <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <h2 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors text-balance">
+                        <a href={`/blog/${post.id}/`} class="hover:underline underline-offset-4">
+                          {post.data.title}
+                        </a>
+                      </h2>
+
+                      <p class="font-body text-body-sm text-light-on-surface-variant line-clamp-3">
+                        {post.data.description}
+                      </p>
+                    </div>
+
+                    <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                      <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-light-on-surface-variant">
+                        <span class="inline-flex items-center gap-1">
+                          <Calendar className="w-3.5 h-3.5 text-light-primary" aria-hidden="true" />
+                          <time datetime={post.data.pubDate.toISOString()}>
+                            {dateFormatter.format(post.data.pubDate)}
+                          </time>
+                        </span>
+                        <span class="inline-flex items-center gap-1">
+                          <Clock className="w-3.5 h-3.5 text-light-primary" aria-hidden="true" />
+                          <span>{estimateReadTime(post.body)} mnt baca</span>
+                        </span>
+                      </div>
+
+                      <a
+                        href={`/blog/${post.id}/`}
+                        class="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:underline w-fit touch-manipulation"
+                      >
+                        <span>Baca Artikel</span>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </FadeIn>
+            ))}
+          </div>
+        )}
+
+        <!-- Bottom CTA -->
+        <FadeIn client:visible className="mt-section">
+          <div class="rounded-xl bg-light-primary-container text-light-on-primary p-gutter-xl shadow-lg flex flex-col md:flex-row items-center justify-between gap-gutter-lg text-center md:text-left">
+            <div class="flex flex-col gap-gutter-xs max-w-xl">
+              <span class="font-label text-label-sm text-light-on-primary-container">
+                BUTUH CUCIAN BERSIH CEPAT?
+              </span>
+              <h2 class="font-headline text-headline-md text-light-on-primary text-balance">
+                Laundry Express 2 Jam Siap Antar Jemput di Solo
+              </h2>
+              <p class="font-body text-body-sm text-light-on-primary-container">
+                1 mesin untuk 1 pelanggan — bersih, rapi, wangi, gratis jemput radius 5 km* area UMS &amp; Gonilan.
+              </p>
+            </div>
+            <a
+              href={waUrl('Halo Soji Laundry, saya baca artikel di blog dan mau pesan laundry express')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-lg shadow-sm hover:bg-brand-cream hover:text-on-brand-cream transition-colors touch-manipulation"
+            >
+              <MessageCircle className="w-5 h-5" aria-hidden="true" />
+              <span>Pesan via WhatsApp</span>
+            </a>
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp client:idle />
+</BaseLayout>

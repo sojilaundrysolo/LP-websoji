@@ -8,6 +8,7 @@ import { TestimonialsMarquee } from '../components/TestimonialsMarquee';
 import { FaqSection } from '../components/FaqSection';
 import { FadeIn, AnimatedCounter } from '../components/MotionPrimitives';
 import { Icon } from '../components/Icon';
+import Footer from '../components/Footer.astro';
 import {
   siteConfig,
   features,
@@ -19,17 +20,14 @@ import {
 import {
   Sparkles,
   MessageCircle,
-  Mail,
   ArrowRight,
   Star,
   Clock,
-  MapPin,
-  ExternalLink,
 } from 'lucide-react';
 ---
 
 <BaseLayout>
-  <Navbar client:load />
+  <Navbar client:load currentPath="/" />
 
   <main class="flex-1">
     <!-- Hero Section -->
@@ -322,134 +320,7 @@ import {
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant pt-gutter-xl pb-24">
-    <div class="max-w-6xl mx-auto px-gutter-lg grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
-      <div class="flex flex-col gap-gutter-md">
-        <div class="flex items-center gap-gutter-sm">
-          <img
-            src={siteConfig.logo}
-            alt={`Logo ${siteConfig.name}`}
-            width="40"
-            height="40"
-            loading="lazy"
-            class="w-10 h-10 rounded-md object-cover border border-light-outline-variant"
-          />
-          <span class="font-headline text-title-lg text-light-on-surface">
-            {siteConfig.fullName}
-          </span>
-        </div>
-        <p class="font-body text-body-sm text-light-on-surface-variant">
-          Laundry kilat antar jemput di Solo — Bersih, Rapi, Wangi, dan siap dalam 2 jam.
-        </p>
-      </div>
-
-      <div class="flex flex-col gap-gutter-sm">
-        <h3 class="font-headline text-title-md text-light-on-surface">Lokasi &amp; Area Layanan</h3>
-        <p class="font-body text-body-sm text-light-on-surface-variant">
-          {siteConfig.address}
-        </p>
-        <p class="font-body text-body-sm text-light-on-surface-variant">
-          Area: {siteConfig.areas}
-        </p>
-      </div>
-
-      <div class="flex flex-col gap-gutter-sm">
-        <h3 class="font-headline text-title-md text-light-on-surface">Kontak &amp; Jam Buka</h3>
-        <p class="font-body text-body-sm text-light-on-surface-variant">{siteConfig.hours}</p>
-        <a
-          href={waUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-gutter-xs font-mono text-mono-md text-light-primary tabular-nums hover:underline w-fit"
-        >
-          <MessageCircle className="w-4 h-4 shrink-0 text-light-primary" aria-hidden="true" />
-          <span>{siteConfig.whatsappDisplay}</span>
-        </a>
-        <a
-          href={`mailto:${siteConfig.email}`}
-          class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors w-fit"
-        >
-          <Mail className="w-4 h-4 shrink-0 text-light-primary" aria-hidden="true" />
-          <span>{siteConfig.email}</span>
-        </a>
-        <a
-          href={siteConfig.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Instagram Soji Laundry ${siteConfig.instagramHandle}`}
-          class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors w-fit"
-        >
-          <svg
-            class="w-4 h-4 shrink-0 text-light-primary"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-          </svg>
-          <span>{siteConfig.instagramHandle}</span>
-        </a>
-      </div>
-
-      <div class="flex flex-col gap-gutter-sm">
-        <h3 class="font-headline text-title-md text-light-on-surface">Peta Lokasi</h3>
-        <a
-          href={siteConfig.mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Buka lokasi ${siteConfig.name} di Google Maps`}
-          class="group relative block rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low shadow-sm hover:border-light-primary hover:-translate-y-1 hover:shadow-md transition-all duration-300"
-        >
-          <div class="relative h-40 w-full overflow-hidden bg-[#EDF4EC]">
-            <svg
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              viewBox="0 0 320 160"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <rect width="320" height="160" fill="#EDF4EC"></rect>
-              <path d="M0 36H320M0 84H320M0 128H320" stroke="#FFFFFF" stroke-width="6"></path>
-              <path d="M52 0V160M148 0V160M246 0V160" stroke="#FFFFFF" stroke-width="6"></path>
-              <path d="M0 112L320 44" stroke="#DCEAD9" stroke-width="4"></path>
-              <rect x="72" y="48" width="56" height="24" rx="4" fill="#DCEAD9"></rect>
-              <rect x="170" y="96" width="58" height="22" rx="4" fill="#DCEAD9"></rect>
-              <rect x="176" y="14" width="48" height="14" rx="4" fill="#FBF3B5"></rect>
-            </svg>
-
-            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <div class="relative flex items-center justify-center">
-                <span class="map-pulse-ring absolute w-10 h-10 rounded-full bg-light-primary/35"></span>
-                <span class="relative w-9 h-9 rounded-full bg-light-primary text-light-on-primary shadow-md flex items-center justify-center border-2 border-light-surface-container-lowest">
-                  <MapPin className="w-4 h-4" aria-hidden="true" />
-                </span>
-              </div>
-              <span class="mt-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant font-label text-label-sm text-light-on-surface shadow-sm whitespace-nowrap">
-                Soji Laundry Solo
-              </span>
-            </div>
-          </div>
-
-          <div class="px-gutter-md py-gutter-sm bg-light-surface-container-lowest border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-            <span class="font-label text-label-md text-light-primary group-hover:underline">
-              Buka di Google Maps
-            </span>
-            <ExternalLink
-              className="w-4 h-4 text-light-primary transition-transform duration-300 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </div>
-        </a>
-      </div>
-    </div>
-  </footer>
+  <Footer />
 
   <FloatingWhatsApp client:idle />
 </BaseLayout>

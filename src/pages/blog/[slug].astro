@@ -1,0 +1,235 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Navbar } from '../../components/Navbar';
+import { FloatingWhatsApp } from '../../components/FloatingWhatsApp';
+import Footer from '../../components/Footer.astro';
+import { siteConfig, waUrl } from '../../data/content';
+import { ArrowLeft, Calendar, Clock, MessageCircle, ChevronRight } from 'lucide-react';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const allPosts = (await getCollection('blog'))
+  .filter((item) => item.id !== post.id)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const dateFormatter = new Intl.DateTimeFormat('id-ID', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+const wordCount = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+const readMinutes = Math.max(1, Math.round(wordCount / 180));
+
+const pageTitle = `${post.data.title} | ${siteConfig.name}`;
+const pageUrl = new URL(`/blog/${post.id}/`, siteConfig.siteUrl).toString();
+const ogImage = post.data.heroImage ?? siteConfig.heroImage;
+const absoluteImage = new URL(ogImage, siteConfig.siteUrl).toString();
+const absoluteLogo = new URL(siteConfig.logo, siteConfig.siteUrl).toString();
+
+const blogPostingJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': pageUrl,
+  },
+  headline: post.data.title,
+  description: post.data.description,
+  image: [absoluteImage],
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: post.data.pubDate.toISOString(),
+  inLanguage: 'id-ID',
+  keywords: post.data.tags.join(', '),
+  wordCount,
+  author: {
+    '@type': 'Organization',
+    name: siteConfig.fullName,
+    url: siteConfig.siteUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.fullName,
+    logo: {
+      '@type': 'ImageObject',
+      url: absoluteLogo,
+    },
+  },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={post.data.description}
+  ogImage={ogImage}
+  ogType="article"
+  publishedTime={post.data.pubDate.toISOString()}
+  jsonLd={blogPostingJsonLd}
+  includeHomeSchema={false}
+>
+  <Navbar client:load currentPath={`/blog/${post.id}`} />
+
+  <main class="flex-1 bg-light-surface">
+    <article class="py-gutter-xl md:py-section">
+      <div class="max-w-3xl mx-auto px-gutter-lg">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-gutter-lg">
+          <ol class="flex flex-wrap items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant">
+            <li>
+              <a href="/" class="hover:text-light-primary transition-colors">Beranda</a>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="w-3.5 h-3.5" />
+            </li>
+            <li>
+              <a href="/blog" class="hover:text-light-primary transition-colors">Blog</a>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="w-3.5 h-3.5" />
+            </li>
+            <li class="text-light-on-surface truncate max-w-[200px] sm:max-w-xs" aria-current="page">
+              {post.data.title}
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Article Header -->
+        <header class="flex flex-col gap-gutter-md mb-gutter-xl">
+          {post.data.tags.length > 0 && (
+            <div class="flex flex-wrap gap-gutter-xs">
+              {post.data.tags.map((tag) => (
+                <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <h1 class="font-display text-display-lg-mobile md:text-headline-lg text-light-on-surface leading-[1.2] text-balance">
+            {post.data.title}
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            {post.data.description}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant font-label text-label-md text-light-on-surface-variant">
+            <span class="inline-flex items-center gap-1.5">
+              <Calendar className="w-4 h-4 text-light-primary" aria-hidden="true" />
+              <time datetime={post.data.pubDate.toISOString()}>
+                {dateFormatter.format(post.data.pubDate)}
+              </time>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <Clock className="w-4 h-4 text-light-primary" aria-hidden="true" />
+              <span>{readMinutes} menit baca</span>
+            </span>
+            <span class="text-light-primary">
+              Oleh {siteConfig.name}
+            </span>
+          </div>
+        </header>
+
+        <!-- Hero Image -->
+        {post.data.heroImage && (
+          <figure class="mb-gutter-xl">
+            <div class="rounded-xl overflow-hidden border border-light-outline-variant shadow-md bg-light-surface-container">
+              <img
+                src={post.data.heroImage}
+                alt={post.data.title}
+                width="1200"
+                height="750"
+                loading="eager"
+                fetchpriority="high"
+                class="w-full h-auto object-cover"
+              />
+            </div>
+          </figure>
+        )}
+
+        <!-- Article Body -->
+        <div class="blog-prose">
+          <Content />
+        </div>
+
+        <!-- Inline WhatsApp CTA -->
+        <aside class="mt-gutter-xl p-gutter-xl rounded-xl bg-light-primary-container text-light-on-primary shadow-md flex flex-col sm:flex-row items-center justify-between gap-gutter-lg text-center sm:text-left">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-title-lg text-light-on-primary">
+              Mau cucian beres tanpa ribet?
+            </h2>
+            <p class="font-body text-body-sm text-light-on-primary-container">
+              Pesan {siteConfig.name} Express 2 Jam — 1 mesin 1 pelanggan, antar jemput area Solo (UMS &amp; Gonilan).
+            </p>
+          </div>
+          <a
+            href={waUrl(`Halo Soji Laundry, saya habis baca artikel "${post.data.title}" dan mau pesan layanan laundry`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md shadow-sm hover:bg-brand-cream hover:text-on-brand-cream transition-colors whitespace-nowrap touch-manipulation"
+          >
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
+            <span>Pesan Sekarang</span>
+          </a>
+        </aside>
+
+        <!-- Back to Blog Link -->
+        <div class="mt-gutter-xl pt-gutter-lg border-t border-light-outline-variant">
+          <a
+            href="/blog"
+            class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors touch-manipulation"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Kembali ke Semua Artikel</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Other Articles -->
+    {allPosts.length > 0 && (
+      <section class="py-section bg-light-surface-container-low border-t border-light-outline-variant/60">
+        <div class="max-w-6xl mx-auto px-gutter-lg">
+          <h2 class="font-headline text-headline-sm text-light-on-surface mb-gutter-lg">
+            Artikel Lainnya
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            {allPosts.map((other) => (
+              <a
+                href={`/blog/${other.id}/`}
+                class="group flex flex-col gap-gutter-sm p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm hover:-translate-y-1 hover:shadow-md hover:border-light-primary/45 transition-all"
+              >
+                <time
+                  datetime={other.data.pubDate.toISOString()}
+                  class="font-label text-label-sm text-light-primary"
+                >
+                  {dateFormatter.format(other.data.pubDate)}
+                </time>
+                <h3 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">
+                  {other.data.title}
+                </h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant line-clamp-2">
+                  {other.data.description}
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp client:idle />
+</BaseLayout>

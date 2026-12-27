@@ -35,6 +35,7 @@ export const navLinks = [
   { href: '#layanan', label: 'Layanan' },
   { href: '#testimoni', label: 'Testimoni' },
   { href: '#faq', label: 'FAQ' },
+  { href: '/blog', label: 'Blog' },
 ];
 
 export const heroRollerItems = [
